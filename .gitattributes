@@ -1,0 +1,28 @@
+# Copiar como .gitattributes en la raíz del repositorio.
+# Normaliza los saltos de línea a LF en git, para que macOS, Windows y Linux (CI) vean lo mismo.
+* text=auto eol=lf
+
+# Scripts de Windows: CRLF.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+
+# Binarios: sin conversión ni diff de texto.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.pfx binary
+*.p12 binary

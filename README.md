@@ -1,59 +1,48 @@
-# PruebaTailwind
+# despacho-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.10.
+> **Estado: sin cambios desde mayo de 2025.** Es una versión anterior del frontend de
+> ControlDespacho. La web que hoy corre en UAT y producción es el repositorio `web-publish-ui`
+> (ver `../ControlDespacho/docs/operacion/produccion.md`). Falta confirmar si este repositorio se archiva.
 
-## Development server
+Frontend Angular 19 + Tailwind para la API de [`ControlDespacho`](../ControlDespacho): login, rutas,
+entregas, devoluciones, cuadre, productos, usuarios con roles y permisos, y reportes en PDF (jsPDF).
 
-To start a local development server, run:
+## Levantar en local
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Los comandos son los mismos en macOS (Terminal) y en Windows (PowerShell):
 
 ```bash
-ng generate component component-name
+npm install
+npx ng serve        # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La URL de la API sale de `src/environments/` (`environments.ts` para desarrollo y
+`environment.prod.ts` para producción). `proxy.conf.json` reenvía `/api` a `http://localhost:5019`,
+que no coincide con el puerto actual de la API (5001): revisarlo antes de usarlo.
+
+## Compilar y desplegar
 
 ```bash
-ng generate --help
+npx ng build        # salida en dist/controldespacho/browser
 ```
 
-## Building
+El despliegue lo hacen los workflows de `.github/workflows/`, hacia Azure Static Web Apps y Azure App
+Service.
 
-To build the project run:
+## Estructura
+
+```
+src/app/
+  core/services/   servicios HTTP por recurso, auth.service y auth.guard
+  layout/          estructura de la aplicación y menú lateral
+  models/          tipos
+  pages/           login, rutas, entregas, registrar-entrega, registrar-devoluciones, cuadre,
+                   producto-form, usuarios, asignar-roles-permisos, reportes
+  shared/          componentes comunes
+```
+
+## Pruebas
 
 ```bash
-ng build
+npx ng test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
